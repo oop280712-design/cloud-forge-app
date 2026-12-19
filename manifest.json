@@ -1,0 +1,17 @@
+{
+  "name": "CloudForge App Studio",
+  "short_name": "CloudForge",
+  "description": "GitHub-style Project Manager, Terminals, Image Studio, Unlimited YAML Builder & Actions Runner",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#010409",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
