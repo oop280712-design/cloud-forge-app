@@ -1,0 +1,31 @@
+name: CloudForge Unlimited Main Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      cpu_cores:
+        description: "CPU Cores (e.g. 4, 16, or unlimited)"
+        default: "unlimited"
+      memory_gb:
+        description: "RAM GB (e.g. 8, 64, or unlimited)"
+        default: "unlimited"
+      software:
+        description: "Software stack (comma-separated)"
+        default: "redroid,ws-scrcpy,nodejs,python3"
+      timeout_mode:
+        description: "Timeout minutes (0 = unlimited on self-hosted runner)"
+        default: "0"
+
+jobs:
+  cloudforge:
+    # ใช้ self-hosted สำหรับรันแบบไม่จำกัดเวลา/CPU/RAM บนเครื่องตัวเอง
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Configuration
+        run: |
+          echo "CPU: ${{ github.event.inputs.cpu_cores }}"
+          echo "RAM: ${{ github.event.inputs.memory_gb }}"
+          echo "Software: ${{ github.event.inputs.software }}"
+          echo "Timeout: ${{ github.event.inputs.timeout_mode }}"
+          nproc && free -h
